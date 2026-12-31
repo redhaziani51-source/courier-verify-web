@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,18 +9,18 @@
     body { margin: 0; background: #0f1115; color: #fff; display: flex; justify-content: center; min-height: 100vh; }
     .app { width: 100%; max-width: 440px; padding: 20px; display: flex; flex-direction: column; justify-content: center; }
     h1 { font-size: 24px; text-align: center; margin: 0 0 6px; }
-    h2 { font-size: 16px; margin: 22px 0 10px; color: #e5e7eb; }
-    p.sub { color: #9ca3af; text-align: center; font-size: 13px; margin: 0 0 18px; }
-    input { width: 100%; padding: 14px; margin-bottom: 12px; border-radius: 10px; border: 1px solid #2d3139; background: #181b20; color: #fff; font-size: 16px; }
+    h2 { font-size: 16px; margin: 20px 0 10px; color: #e5e7eb; }
+    p.sub { color: #9ca3af; text-align: center; font-size: 13px; margin: 0 0 14px; }
+    input[type="email"], input[type="password"] { width: 100%; padding: 14px; margin-bottom: 12px; border-radius: 10px; border: 1px solid #2d3139; background: #181b20; color: #fff; font-size: 16px; }
     button { width: 100%; padding: 14px; border-radius: 10px; border: none; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 8px; }
     .btn-primary { background: #2563eb; color: #fff; }
     .btn-secondary { background: #262a33; color: #fff; }
-    .btn-ghost { background: transparent; color: #9ca3af; font-size: 14px; margin-top: 18px; }
-    .btn-row { display: flex; gap: 10px; }
-    .tabs { display: flex; gap: 10px; margin-bottom: 16px; }
-    .tab { flex: 1; padding: 11px; background: #181b20; color: #9ca3af; border-radius: 10px; text-align: center; font-weight: 700; cursor: pointer; border: 2px solid transparent; }
+    .btn-ghost { background: transparent; color: #9ca3af; font-size: 14px; margin-top: 16px; }
+    .btn-row { display: flex; gap: 8px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab { flex: 1; padding: 10px 6px; background: #181b20; color: #9ca3af; border-radius: 10px; text-align: center; font-weight: 700; font-size: 13px; cursor: pointer; border: 2px solid transparent; }
     .tab.active { background: #0d2b2a; color: #00ccbc; border-color: #00ccbc; }
-    .cam-wrap { width: 100%; height: 270px; background: #000; border-radius: 16px; overflow: hidden; border: 2px solid #2d3139; position: relative; margin-bottom: 12px; }
+    .cam-wrap { width: 100%; height: 260px; background: #000; border-radius: 16px; overflow: hidden; border: 2px solid #2d3139; position: relative; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; }
     video, img.preview { width: 100%; height: 100%; object-fit: cover; }
     .mirror { transform: scaleX(-1); }
     .pass-card { background: #161920; border: 2px solid #22c55e; border-radius: 16px; padding: 20px; text-align: center; margin-top: 10px; }
@@ -47,14 +46,25 @@
       <div id="authStatus" class="status">Loading app...</div>
     </div>
 
-    <!-- 2. ONBOARDING SCREEN (WITH PREVIEW & RETAKE) -->
+    <!-- 2. ONBOARDING SCREEN (3-CHOICE SELECTOR + TURN ON/OFF) -->
     <div id="onboardView" class="hidden">
-      <h1 id="onboardTitle">Step 1: Scan Government ID</h1>
-      <p id="onboardSub" class="sub">Position your ID clearly in the frame</p>
+      <h1 id="onboardTitle">Step 1: Government ID</h1>
+      <button class="power-toggle" style="background:#16a34a; color:#fff; margin-bottom:12px;">Status: TURNED ON (Tap to Turn Off)</button>
+      <p id="onboardSub" class="sub">Choose 1 of 3 capture options below</p>
+
+      <div class="tabs">
+        <div id="obModeSelfie" class="tab">1. Selfie</div>
+        <div id="obModeId" class="tab active">2. Gov ID</div>
+        <div id="obModeUpload" class="tab">3. Upload Photo</div>
+      </div>
+
       <div class="cam-wrap">
         <video id="onboardVideo" class="mirror" autoplay playsinline></video>
         <img id="onboardPreview" class="preview hidden" />
+        <div id="obPausedMsg" class="hidden" style="color:#9ca3af; font-weight:700;">System Turned Off</div>
       </div>
+
+      <input id="obFileInput" type="file" accept="image/*" class="hidden" />
 
       <div id="onboardCaptureBtns" class="btn-row">
         <button id="flipOnboardBtn" class="btn-secondary" style="flex:1;">Flip Camera</button>
@@ -69,23 +79,34 @@
       <div id="onboardStatus" class="status hidden"></div>
     </div>
 
-    <!-- 3. SHIFT VERIFICATION & HISTORY SCREEN -->
+    <!-- 3. SHIFT VERIFICATION SCREEN (3-CHOICE SELECTOR + TURN ON/OFF) -->
     <div id="verifyView" class="hidden">
       <h1>Courier Shift Check</h1>
-      <p class="sub">Select platform & log your live check-in</p>
+      <button class="power-toggle" style="background:#16a34a; color:#fff; margin-bottom:12px;">Status: TURNED ON (Tap to Turn Off)</button>
+
       <div class="tabs">
         <div id="tabUber" class="tab active">Uber</div>
         <div id="tabDeliveroo" class="tab">Deliveroo</div>
+      </div>
+
+      <div class="tabs">
+        <div id="vfModeSelfie" class="tab active">1. Selfie</div>
+        <div id="vfModeId" class="tab">2. Gov ID</div>
+        <div id="vfModeUpload" class="tab">3. Upload Photo</div>
       </div>
 
       <div id="verifyCamSection">
         <div class="cam-wrap">
           <video id="verifyVideo" class="mirror" autoplay playsinline></video>
           <img id="verifyPreview" class="preview hidden" />
+          <div id="vfPausedMsg" class="hidden" style="color:#9ca3af; font-weight:700;">System Turned Off</div>
         </div>
 
-        <div id="verifyCaptureBtns">
-          <button id="snapVerifyBtn" class="btn-primary">Take Shift Selfie</button>
+        <input id="vfFileInput" type="file" accept="image/*" class="hidden" />
+
+        <div id="verifyCaptureBtns" class="btn-row">
+          <button id="flipVerifyBtn" class="btn-secondary" style="flex:1;">Flip Camera</button>
+          <button id="snapVerifyBtn" class="btn-primary" style="flex:2;">Capture</button>
         </div>
 
         <div id="verifyConfirmBtns" class="btn-row hidden">
@@ -105,8 +126,6 @@
 
       <h2>Recent Shift Logs</h2>
       <div id="historyList"><p class="sub">No logs yet.</p></div>
-
-      <button id="logoutBtn" class="btn-ghost">Sign Out</button>
     </div>
   </div>
 
@@ -129,6 +148,7 @@
 
     let currentUser = null;
     let activeStream = null;
+    let isTurnedOn = true;
     let currentFacing = "user";
     let onboardStep = "id";
     let pendingBase64 = null;
@@ -143,10 +163,12 @@
     async function startCamera(videoEl, facingMode) {
       currentFacing = facingMode;
       if (activeStream) activeStream.getTracks().forEach(t => t.stop());
+      if (!isTurnedOn) return;
       try {
         activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode }, audio: false });
         videoEl.srcObject = activeStream;
         videoEl.classList.toggle("mirror", facingMode === "user");
+        videoEl.classList.remove("hidden");
       } catch (err) {
         alert("Camera Error: " + err.message);
       }
@@ -169,28 +191,110 @@
       return dataUrl.split(",")[1];
     }
 
-    async function loadHistory() {
-      const { data } = await sb
-        .from("verifications")
-        .select("*")
-        .eq("user_id", currentUser.id)
-        .order("created_at", { ascending: false })
-        .limit(5);
+    function handleFileUpload(fileInput, videoEl, previewImgEl, captureBtnsEl, confirmBtnsEl) {
+      const file = fileInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target.result;
+        previewImgEl.src = dataUrl;
+        videoEl.classList.add("hidden");
+        previewImgEl.classList.remove("hidden");
+        captureBtnsEl.classList.add("hidden");
+        confirmBtnsEl.classList.remove("hidden");
+        pendingBase64 = dataUrl.split(",")[1];
+      };
+      reader.readAsDataURL(file);
+    }
 
-      const listEl = document.getElementById("historyList");
-      if (!data || data.length === 0) {
-        listEl.innerHTML = '<p class="sub">No shift checks logged yet.</p>';
-        return;
+    // TURN ON / TURN OFF TOGGLE
+    document.querySelectorAll(".power-toggle").forEach(btn => {
+      btn.onclick = () => {
+        isTurnedOn = !isTurnedOn;
+        document.querySelectorAll(".power-toggle").forEach(b => {
+          b.innerText = isTurnedOn ? "Status: TURNED ON (Tap to Turn Off)" : "Status: TURNED OFF (Tap to Turn On)";
+          b.style.background = isTurnedOn ? "#16a34a" : "#dc2626";
+        });
+        const onOnboard = !document.getElementById("onboardView").classList.contains("hidden");
+        const vid = document.getElementById(onOnboard ? "onboardVideo" : "verifyVideo");
+        const msg = document.getElementById(onOnboard ? "obPausedMsg" : "vfPausedMsg");
+        if (!isTurnedOn) {
+          if (activeStream) activeStream.getTracks().forEach(t => t.stop());
+          vid.classList.add("hidden");
+          msg.classList.remove("hidden");
+        } else {
+          msg.classList.add("hidden");
+          startCamera(vid, currentFacing);
+        }
+      };
+    });
+
+    // ONBOARDING 3-CHOICE MODE SELECTOR
+    function setOnboardMode(mode) {
+      ["obModeSelfie", "obModeId", "obModeUpload"].forEach(id => document.getElementById(id).classList.remove("active"));
+      document.getElementById("onboardPreview").classList.add("hidden");
+      document.getElementById("onboardConfirmBtns").classList.add("hidden");
+      document.getElementById("onboardCaptureBtns").classList.remove("hidden");
+
+      if (mode === "selfie") {
+        document.getElementById("obModeSelfie").classList.add("active");
+        startCamera(document.getElementById("onboardVideo"), "user");
+      } else if (mode === "id") {
+        document.getElementById("obModeId").classList.add("active");
+        startCamera(document.getElementById("onboardVideo"), "environment");
+      } else {
+        document.getElementById("obModeUpload").classList.add("active");
+        document.getElementById("obFileInput").click();
       }
+    }
+    document.getElementById("obModeSelfie").onclick = () => setOnboardMode("selfie");
+    document.getElementById("obModeId").onclick = () => setOnboardMode("id");
+    document.getElementById("obModeUpload").onclick = () => setOnboardMode("upload");
+    document.getElementById("obFileInput").onchange = () => handleFileUpload(
+      document.getElementById("obFileInput"),
+      document.getElementById("onboardVideo"),
+      document.getElementById("onboardPreview"),
+      document.getElementById("onboardCaptureBtns"),
+      document.getElementById("onboardConfirmBtns")
+    );
+
+    // VERIFY 3-CHOICE MODE SELECTOR
+    function setVerifyMode(mode) {
+      ["vfModeSelfie", "vfModeId", "vfModeUpload"].forEach(id => document.getElementById(id).classList.remove("active"));
+      document.getElementById("verifyPreview").classList.add("hidden");
+      document.getElementById("verifyConfirmBtns").classList.add("hidden");
+      document.getElementById("verifyCaptureBtns").classList.remove("hidden");
+
+      if (mode === "selfie") {
+        document.getElementById("vfModeSelfie").classList.add("active");
+        startCamera(document.getElementById("verifyVideo"), "user");
+      } else if (mode === "id") {
+        document.getElementById("vfModeId").classList.add("active");
+        startCamera(document.getElementById("verifyVideo"), "environment");
+      } else {
+        document.getElementById("vfModeUpload").classList.add("active");
+        document.getElementById("vfFileInput").click();
+      }
+    }
+    document.getElementById("vfModeSelfie").onclick = () => setVerifyMode("selfie");
+    document.getElementById("vfModeId").onclick = () => setVerifyMode("id");
+    document.getElementById("vfModeUpload").onclick = () => setVerifyMode("upload");
+    document.getElementById("vfFileInput").onchange = () => handleFileUpload(
+      document.getElementById("vfFileInput"),
+      document.getElementById("verifyVideo"),
+      document.getElementById("verifyPreview"),
+      document.getElementById("verifyCaptureBtns"),
+      document.getElementById("verifyConfirmBtns")
+    );
+
+    async function loadHistory() {
+      const { data } = await sb.from("verifications").select("*").eq("user_id", currentUser.id).order("created_at", { ascending: false }).limit(5);
+      const listEl = document.getElementById("historyList");
+      if (!data || data.length === 0) { listEl.innerHTML = '<p class="sub">No shift checks logged yet.</p>'; return; }
       listEl.innerHTML = data.map(row => `
         <div class="log-item">
-          <div>
-            <strong>${row.platform}</strong><br/>
-            <span style="color:#9ca3af;">${new Date(row.created_at).toLocaleString()}</span>
-          </div>
-          <div class="${row.status === 'verified' ? 'log-ok' : 'log-fail'}">
-            ${row.status.toUpperCase()} (${Math.round(row.similarity_score || 0)}%)
-          </div>
+          <div><strong>${row.platform}</strong><br/><span style="color:#9ca3af;">${new Date(row.created_at).toLocaleString()}</span></div>
+          <div class="${row.status === 'verified' ? 'log-ok' : 'log-fail'}">${row.status.toUpperCase()} (${Math.round(row.similarity_score || 0)}%)</div>
         </div>
       `).join("");
     }
@@ -199,7 +303,6 @@
       const { data: { session } } = await sb.auth.getSession();
       if (!session) return showView("authView");
       currentUser = session.user;
-
       const { data: profile } = await sb.from("profiles").select("is_onboarded").eq("id", currentUser.id).single();
       if (profile && profile.is_onboarded) {
         showView("verifyView");
@@ -212,66 +315,46 @@
       }
     }
 
-    // AUTH HANDLERS
     document.getElementById("loginBtn").onclick = async () => {
       const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value;
       statusEl.innerText = "Logging in...";
       const { error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) statusEl.innerText = "Login Error: " + error.message;
-      else checkSession();
+      if (error) statusEl.innerText = "Login Error: " + error.message; else checkSession();
     };
 
     document.getElementById("signupBtn").onclick = async () => {
       const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value;
-      if (!email || password.length < 6) {
-        statusEl.innerText = "Enter a valid email and a password of at least 6 characters.";
-        return;
-      }
+      if (!email || password.length < 6) { statusEl.innerText = "Enter a valid email and password (6+ chars)."; return; }
       statusEl.innerText = "Creating account...";
       const { data, error } = await sb.auth.signUp({ email, password });
       if (error) statusEl.innerText = "Sign Up Error: " + error.message;
       else if (data.session) checkSession();
-      else statusEl.innerText = "Account created! Confirm your email or disable 'Confirm email' in Supabase, then tap Log In.";
+      else statusEl.innerText = "Account created! Confirm email or disable 'Confirm email' in Supabase, then tap Log In.";
     };
 
-    document.getElementById("logoutBtn").onclick = async () => {
-      if (activeStream) activeStream.getTracks().forEach(t => t.stop());
-      await sb.auth.signOut();
-      showView("authView");
-    };
-
-    // ONBOARDING HANDLERS
-    document.getElementById("flipOnboardBtn").onclick = () => {
-      startCamera(document.getElementById("onboardVideo"), currentFacing === "user" ? "environment" : "user");
-    };
-
+    // ONBOARDING BUTTONS
+    document.getElementById("flipOnboardBtn").onclick = () => startCamera(document.getElementById("onboardVideo"), currentFacing === "user" ? "environment" : "user");
     document.getElementById("snapOnboardBtn").onclick = () => {
+      if (!isTurnedOn) return alert("Turn ON status first.");
       pendingBase64 = captureFrame(document.getElementById("onboardVideo"), document.getElementById("onboardPreview"));
       document.getElementById("onboardCaptureBtns").classList.add("hidden");
       document.getElementById("onboardConfirmBtns").classList.remove("hidden");
     };
-
     document.getElementById("retakeOnboardBtn").onclick = () => {
       document.getElementById("onboardPreview").classList.add("hidden");
       document.getElementById("onboardVideo").classList.remove("hidden");
       document.getElementById("onboardConfirmBtns").classList.add("hidden");
       document.getElementById("onboardCaptureBtns").classList.remove("hidden");
     };
-
     document.getElementById("confirmOnboardBtn").onclick = async () => {
       const oStatus = document.getElementById("onboardStatus");
       if (onboardStep === "id") {
         savedIdBase64 = pendingBase64;
         onboardStep = "selfie";
         document.getElementById("onboardTitle").innerText = "Step 2: Baseline Selfie";
-        document.getElementById("onboardSub").innerText = "Look straight into the front camera in good lighting";
-        document.getElementById("onboardPreview").classList.add("hidden");
-        document.getElementById("onboardVideo").classList.remove("hidden");
-        document.getElementById("onboardConfirmBtns").classList.add("hidden");
-        document.getElementById("onboardCaptureBtns").classList.remove("hidden");
-        startCamera(document.getElementById("onboardVideo"), "user");
+        setOnboardMode("selfie");
       } else {
         oStatus.classList.remove("hidden");
         oStatus.innerText = "Matching selfie to your ID (may take 30s if server is waking up)...";
@@ -289,42 +372,30 @@
           } else {
             oStatus.innerText = data.message || data.error || "Face did not match ID. Try again.";
           }
-        } catch (e) {
-          oStatus.innerText = "Server Error: " + e.message;
-        }
+        } catch (e) { oStatus.innerText = "Server Error: " + e.message; }
       }
     };
 
-    // SHIFT VERIFY HANDLERS
-    document.getElementById("tabUber").onclick = () => {
-      selectedPlatform = "Uber";
-      document.getElementById("tabUber").classList.add("active");
-      document.getElementById("tabDeliveroo").classList.remove("active");
-    };
-
-    document.getElementById("tabDeliveroo").onclick = () => {
-      selectedPlatform = "Deliveroo";
-      document.getElementById("tabDeliveroo").classList.add("active");
-      document.getElementById("tabUber").classList.remove("active");
-    };
-
+    // VERIFY BUTTONS
+    document.getElementById("tabUber").onclick = () => { selectedPlatform = "Uber"; document.getElementById("tabUber").classList.add("active"); document.getElementById("tabDeliveroo").classList.remove("active"); };
+    document.getElementById("tabDeliveroo").onclick = () => { selectedPlatform = "Deliveroo"; document.getElementById("tabDeliveroo").classList.add("active"); document.getElementById("tabUber").classList.remove("active"); };
+    document.getElementById("flipVerifyBtn").onclick = () => startCamera(document.getElementById("verifyVideo"), currentFacing === "user" ? "environment" : "user");
     document.getElementById("snapVerifyBtn").onclick = () => {
+      if (!isTurnedOn) return alert("Turn ON status first.");
       pendingBase64 = captureFrame(document.getElementById("verifyVideo"), document.getElementById("verifyPreview"));
       document.getElementById("verifyCaptureBtns").classList.add("hidden");
       document.getElementById("verifyConfirmBtns").classList.remove("hidden");
     };
-
     document.getElementById("retakeVerifyBtn").onclick = () => {
       document.getElementById("verifyPreview").classList.add("hidden");
       document.getElementById("verifyVideo").classList.remove("hidden");
       document.getElementById("verifyConfirmBtns").classList.add("hidden");
       document.getElementById("verifyCaptureBtns").classList.remove("hidden");
     };
-
     document.getElementById("confirmVerifyBtn").onclick = async () => {
       const vStatus = document.getElementById("verifyStatus");
       vStatus.classList.remove("hidden");
-      vStatus.innerText = "Verifying live selfie...";
+      vStatus.innerText = "Verifying photo...";
       try {
         const res = await fetch(`${BACKEND_URL}/api/liveness/verify-photo`, {
           method: "POST",
@@ -346,24 +417,18 @@
           await QRCode.toCanvas(qrCanvas, JSON.stringify({ id: result.verificationId, platform: selectedPlatform, time: new Date().toISOString() }), { width: 150 });
           loadHistory();
         } else {
-          vStatus.innerText = result.reason || result.error || "Selfie did not match your registered ID.";
+          vStatus.innerText = result.reason || result.error || "Photo did not match your registered ID.";
         }
-      } catch (e) {
-        vStatus.innerText = "Server Error: " + e.message;
-      }
+      } catch (e) { vStatus.innerText = "Server Error: " + e.message; }
     };
-
     document.getElementById("resetBtn").onclick = () => {
       document.getElementById("passSection").classList.add("hidden");
-      document.getElementById("verifyPreview").classList.add("hidden");
-      document.getElementById("verifyVideo").classList.remove("hidden");
-      document.getElementById("verifyConfirmBtns").classList.add("hidden");
-      document.getElementById("verifyCaptureBtns").classList.remove("hidden");
       document.getElementById("verifyCamSection").classList.remove("hidden");
-      startCamera(document.getElementById("verifyVideo"), "user");
+      setVerifyMode("selfie");
     };
 
     checkSession();
   </script>
 </body>
 </html>
+
