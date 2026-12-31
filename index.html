@@ -77,8 +77,12 @@
   <canvas id="canvas" class="hidden"></canvas>
 
   <script type="module">
-        import { createClient } from 'https://esm.sh';
-    import QRCode from 'https://esm.sh';
+            const supaMod = await import('https://esm.sh' + '/@supabase/supabase-js@2');
+    const qrMod = await import('https://esm.sh' + '/qrcode@1.5.3');
+    const createClient = supaMod.createClient;
+    const QRCode = qrMod.default;
+
+    
 
     
 
