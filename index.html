@@ -4,8 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Courier Verify • Uber & Deliveroo</title>
-  <script src="https://jsdelivr.net"></script>
-  <script src="https://cloudflare.com"></script>
+    <script>
+    ["https://jsdelivr.net" + "@supabase/supabase-js@2",
+     "https://cloudflare.com" + "qrcodejs/1.0.0/qrcode.min.js"
+    ].forEach(u => document.write('<scr' + 'ipt src="' + u + '"><\/scr' + 'ipt>'));
+  </script>
+
+
+                    
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: #0f1115; color: #fff; display: flex; justify-content: center; min-height: 100vh; }
@@ -83,7 +89,7 @@
     // === PASTE YOUR 3 KEYS/URLS BELOW ===
     const SUPABASE_URL = "https://ngwgtkxqhimbymfpxvhk.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5nd2d0a3hxaGltYnltZnB4dmhrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2NTY2MjIsImV4cCI6MjExNDIzMjYyMn0.J1XSIv-II7seL5nY546CQywjDUmiGyyZVuqURZgl6bg";
-    const BACKEND_URL = "YOUR_RENDER_URL"; // e.g. https://onrender.com
+    const BACKEND_URL = "https://courier-verify-backend-1.onrender.com"; // e.g. https://onrender.com
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     let currentUser = null;
